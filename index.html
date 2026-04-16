@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donkana Rajeev Sanjay | Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:#2563eb;
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#e2e8f0;
+}
+body.light {
+  --bg:#ffffff;
+  --card:#f1f5f9;
+  --text:#0f172a;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);scroll-behavior:smooth;}
+nav{
+  position:sticky;top:0;
+  display:flex;justify-content:space-between;
+  padding:15px 30px;
+  background:var(--bg);
+  border-bottom:1px solid #334155;
+}
+nav a{color:var(--text);margin:0 10px;text-decoration:none;}
+.container{max-width:1000px;margin:auto;padding:40px 20px;}
+.section{margin-bottom:60px;}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  margin-top:15px;
+}
+button{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+h1,h2{margin-bottom:10px;}
+a{color:var(--primary);}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div><strong>Sanjay</strong></div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <button onclick="toggleMode()">🌙</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<section id="about" class="section">
+<h1>Donkana Rajeev Sanjay</h1>
+<h2>Frontend Developer</h2>
+<p>Visakhapatnam</p>
+<p style="margin-top:10px;">
+I have developed solid skills in frontend development, focusing on creating responsive and user-friendly web interfaces. I am proficient in HTML, CSS, and JavaScript, and I enjoy working with modern frameworks to build dynamic applications.
+</p>
+<p style="margin-top:10px;">
+📧 <a href="mailto:sanjaydonkana@gmail.com">Email</a> |
+🔗 <a href="https://www.linkedin.com/in/donkana-rajeev-sanjay-84474a327" target="_blank">LinkedIn</a> |
+💻 <a href="https://github.com/sanjaydonka" target="_blank">GitHub</a>
+</p>
+</section>
+
+<section id="projects" class="section">
+<h2>Projects</h2>
+<div id="repoContainer"></div>
+</section>
+
+<section id="experience" class="section">
+<h2>Work Experience</h2>
+<div class="card">
+<h3>Frontend Developer - Codtech Solutions</h3>
+<p>Duration: Not specified</p>
+<ul>
+<li>Developed responsive and user-friendly web interfaces using HTML, CSS, and JavaScript.</li>
+<li>Collaborated with the development team to build UI components using React.js.</li>
+<li>Optimized performance and improved user experience.</li>
+</ul>
+</div>
+</section>
+
+<section id="education" class="section">
+<h2>Education</h2>
+<div class="card">
+<p><strong>B.Tech in Computer Science</strong></p>
+<p>Anil Neerukonda Institute Of Technology And Sciences</p>
+<p>Visakhapatnam, Andhra Pradesh</p>
+<p>Graduation: 2027 | CGPA: 7.93</p>
+</div>
+</section>
+
+<section class="section">
+<h2>Skills</h2>
+<div class="card">
+<p>HTML • CSS • JavaScript • React.js • Responsive Design • UI Development</p>
+</div>
+</section>
+
+</div>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+// Fetch GitHub repos
+fetch("https://api.github.com/users/sanjaydonka/repos")
+.then(res => res.json())
+.then(data => {
+  const container = document.getElementById("repoContainer");
+  data.slice(0,6).forEach(repo=>{
+    const div = document.createElement("div");
+    div.className="card";
+    div.innerHTML = `
+      <h3>${repo.name}</h3>
+      <p>${repo.description || "No description"}</p>
+      <a href="${repo.html_url}" target="_blank">View Project →</a>
+    `;
+    container.appendChild(div);
+  });
+});
+</script>
+
+</body>
+</html>
